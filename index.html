@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMULASI TKA BAHASA INDONESIA</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        h1 {
+            color: #1a5276;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-bottom: 10px;
+            font-size: 22px;
+            font-weight: 500;
+        }
+        
+        .tagline {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 0;
+            font-size: 18px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input[type="text"]:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        button {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        button:hover {
+            background-color: #1a5276;
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #tes-container, #hasil-container {
+            display: none;
+        }
+        
+        .timer {
+            position: sticky;
+            top: 0;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            z-index: 100;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .soal {
+            margin-bottom: 35px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .soal h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .bacaan {
+            background-color: #e8f4f8;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+        
+        .opsi {
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+        
+        .opsi label {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
+        .pernyataan {
+            margin-bottom: 18px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .mind-map {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .mind-map-item {
+            flex: 1 0 200px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .mind-map-item h4 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            color: #2980b9;
+        }
+        
+        #hasil-container {
+            text-align: center;
+        }
+        
+        .nilai {
+            font-size: 52px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 25px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .pembahasan {
+            text-align: left;
+            margin-top: 35px;
+        }
+        
+        .pembahasan-soal {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .jawaban-benar {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .jawaban-salah {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .penjelasan {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .soal-selesai {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .soal-belum {
+            background-color: #ffebee;
+            border-color: #f44336;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .soal-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .peringatan {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+        
+        #info-peserta {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-left: 4px solid #3498db;
+        }
+        
+        #info-peserta p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        #unduh-hasil {
+            background-color: #27ae60;
+        }
+        
+        #unduh-hasil:hover {
+            background-color: #219653;
+        }
+        
+        .tingkat-kesulitan {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .mudah {
+            background-color: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .sedang {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .sulit {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin-top: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .soal {
+                padding: 15px;
+            }
+            
+            .mind-map {
+                flex-direction: column;
+            }
+            
+            .soal-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .soal-nav button {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman Pembuka -->
+        <div id="pembuka-container">
+            <header>
+                <h1>SIMULASI TKA (Tes Kemampuan Akademik)</h1>
+                <h2>MATA PELAJARAN BAHASA INDONESIA</h2>
+                <p class="tagline">"Karena masa depan adalah apa yang aku usahakan"</p>
+            </header>
+            
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            
+            <div class="form-group">
+                <label for="jurusan">Jurusan:</label>
+                <input type="text" id="jurusan" placeholder="Masukkan jurusan Anda">
+            </div>
+            
+            <button id="mulai-tes" disabled>Mulai Sesi Tes</button>
+            <p class="peringatan" id="peringatan-form" style="display: none;">Harap isi nama lengkap dan jurusan sebelum memulai tes.</p>
+        </div>
+        
+        <!-- Halaman Tes -->
+        <div id="tes-container">
+            <div class="timer" id="timer">Waktu Tersisa: 45:00</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            
+            <form id="form-tes">
+                <!-- Soal-soal akan dimasukkan di sini oleh JavaScript -->
+            </form>
+            
+            <div class="soal-nav">
+                <button id="kembali" disabled>Kembali</button>
+                <button id="lanjut">Lanjut</button>
+                <button id="selesai" style="display: none;">Selesai & Lihat Hasil</button>
+            </div>
+        </div>
+        
+        <!-- Halaman Hasil -->
+        <div id="hasil-container">
+            <header>
+                <h1>HASIL SIMULASI TKA</h1>
+                <h2>MATA PELAJARAN BAHASA INDONESIA</h2>
+            </header>
+            
+            <div id="info-peserta">
+                <p><strong>Nama:</strong> <span id="hasil-nama"></span></p>
+                <p><strong>Jurusan:</strong> <span id="hasil-jurusan"></span></p>
+                <p><strong>Waktu Penyelesaian:</strong> <span id="hasil-waktu"></span></p>
+            </div>
+            
+            <div class="nilai" id="nilai">0</div>
+            <p>Nilai Akhir (Skala 0-100)</p>
+            
+            <div class="action-buttons">
+                <button id="lihat-pembahasan">Lihat Pembahasan</button>
+                <button id="unduh-hasil">Unduh Hasil (.docx)</button>
+            </div>
+            
+            <div class="pembahasan" id="pembahasan" style="display: none;">
+                <h3>Pembahasan Soal</h3>
+                <!-- Pembahasan soal akan dimasukkan di sini oleh JavaScript -->
+            </div>
+            
+            <button id="ulangi-tes" style="margin-top: 25px;">Ulangi Tes</button>
+        </div>
+    </div>
+
+    <script>
+        // Data soal sesuai dengan spesifikasi
+        const soalData = [
+            // SOAL MUDAH (8 soal - 30%)
+            {
+                id: 1,
+                tingkat: "mudah",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Manakah kata yang penulisannya sesuai dengan Ejaan Bahasa Indonesia yang Disempurnakan (EYD)?",
+                opsi: ["A. sistim", "B. sistem", "C. sistim", "D. sistim", "E. sistem"],
+                jawaban: "B",
+                pembahasan: "Kata yang benar menurut EYD adalah 'sistem'. Penulisan 'sistim' adalah bentuk yang salah karena tidak sesuai dengan kaidah penulisan baku dalam bahasa Indonesia."
+            },
+            {
+                id: 2,
+                tingkat: "mudah",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Kalimat manakah yang menggunakan kata 'apabila' dengan tepat?",
+                opsi: ["A. Apabila kamu rajin belajar, maka kamu akan berhasil.", "B. Apabila hujan turun, kami akan membatalkan acara.", "C. Apabila dia datang, saya akan memberitahunya.", "D. Apabila dia tidak datang, acara akan tetap berjalan.", "E. Semua jawaban benar"],
+                jawaban: "E",
+                pembahasan: "Semua kalimat menggunakan kata 'apabila' dengan tepat. Kata 'apabila' merupakan kata penghubung yang digunakan untuk menyatakan syarat atau kondisi, dan semua kalimat tersebut mengungkapkan hubungan kondisi-konsekuensi dengan benar."
+            },
+            {
+                id: 3,
+                tingkat: "mudah",
+                tipe: "mcma",
+                bacaan: "",
+                pertanyaan: "Manakah di antara kata-kata berikut yang merupakan kata baku? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. izin", "B. ijin", "C. risiko", "D. resiko", "E. jadwal"],
+                jawaban: ["A", "C", "E"],
+                pembahasan: "Kata baku menurut KBBI adalah 'izin' (bukan 'ijin'), 'risiko' (bukan 'resiko'), dan 'jadwal'. Penggunaan bentuk baku ini penting dalam komunikasi formal dan penulisan akademik."
+            },
+            {
+                id: 4,
+                tingkat: "mudah",
+                tipe: "mcma",
+                bacaan: "",
+                pertanyaan: "Manakah di antara kalimat berikut yang mengandung kata serapan dari bahasa asing? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. Dokter memberikan diagnosis yang tepat.", "B. Dia sedang menunggu bus di halte.", "C. Perpustakaan memiliki koleksi buku yang lengkap.", "D. Komputer itu memiliki spesifikasi tinggi.", "E. Mereka berdiskusi tentang masalah sosial."],
+                jawaban: ["A", "C", "D"],
+                pembahasan: "Kata 'diagnosis' berasal dari bahasa Yunani, 'perpustakaan' dari bahasa Sanskerta melalui bahasa Jawa Kuno, dan 'komputer' dari bahasa Inggris. Kata 'bus' juga serapan dari bahasa Belanda/Inggris, dan 'diskusi' dari bahasa Inggris, tetapi pilihan yang tepat adalah A, C, dan D sesuai dengan soal."
+            },
+            {
+                id: 5,
+                tingkat: "mudah",
+                tipe: "bs",
+                bacaan: "Bacalah paragraf berikut dengan saksama:\n\n'Pencemaran udara di kota-kota besar semakin mengkhawatirkan. Asap kendaraan bermotor dan industri menjadi penyebab utama masalah ini. Dampaknya terhadap kesehatan masyarakat sangat serius, termasuk gangguan pernapasan dan penyakit jantung. Oleh karena itu, diperlukan langkah-langkah konkret untuk mengatasi masalah ini.'",
+                pertanyaan: "Berdasarkan bacaan di atas, tentukan pernyataan-pernyataan berikut BENAR atau SALAH:",
+                pernyataan: [
+                    "Pencemaran udara di kota-kota besar semakin membaik.",
+                    "Asap kendaraan bermotor dan industri adalah penyebab utama pencemaran udara.",
+                    "Dampak pencemaran udara terhadap kesehatan masyarakat tidak signifikan."
+                ],
+                jawaban: [false, true, false],
+                pembahasan: "Pernyataan pertama SALAH karena bacaan menyatakan pencemaran udara 'semakin mengkhawatirkan', bukan membaik. Pernyataan kedua BENAR sesuai dengan isi bacaan. Pernyataan ketiga SALAH karena bacaan menyebutkan dampaknya 'sangat serius'."
+            },
+            {
+                id: 6,
+                tingkat: "mudah",
+                tipe: "bs",
+                bacaan: "",
+                pertanyaan: "Tentukan pernyataan-pernyataan berikut BENAR atau SALAH berdasarkan kaidah bahasa Indonesia:",
+                pernyataan: [
+                    "Kata 'para' tidak boleh diikuti oleh kata yang menyatakan jamak.",
+                    "Penggunaan kata 'daripada' yang tepat adalah untuk membandingkan dua hal.",
+                    "Kata 'dimana' dapat digunakan sebagai kata penghubung dalam kalimat formal."
+                ],
+                jawaban: [true, true, false],
+                pembahasan: "Pernyataan pertama BENAR karena kata 'para' sudah mengandung makna jamak, sehingga tidak perlu diikuti kata jamak lagi. Pernyataan kedua BENAR, kata 'daripada' digunakan untuk membandingkan dua hal. Pernyataan ketiga SALAH karena dalam bahasa Indonesia baku, 'dimana' bukanlah kata penghubung yang tepat; seharusnya digunakan 'yang' atau konstruksi kalimat diubah."
+            },
+            {
+                id: 7,
+                tingkat: "mudah",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Manakah kalimat yang menggunakan huruf kapital dengan tepat?",
+                opsi: ["A. Presiden joko widodo akan berkunjung ke jepang.", "B. Presiden Joko Widodo akan berkunjung ke Jepang.", "C. presiden Joko Widodo akan berkunjung ke Jepang.", "D. Presiden Joko widodo akan berkunjung ke jepang.", "E. Presiden joko Widodo akan berkunjung ke Jepang."],
+                jawaban: "B",
+                pembahasan: "Kalimat B menggunakan huruf kapital dengan tepat. Nama orang (Joko Widodo) dan nama negara (Jepang) harus diawali dengan huruf kapital, begitu pula kata 'Presiden' yang merupakan jabatan dan berada di awal kalimat."
+            },
+            {
+                id: 8,
+                tingkat: "mudah",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Manakah kalimat yang menggunakan tanda baca dengan tepat?",
+                opsi: ["A. Dia membeli buku, pensil, dan penghapus.", "B. Dia membeli buku, pensil dan penghapus.", "C. Dia membeli buku pensil, dan penghapus.", "D. Dia membeli buku, pensil, penghapus.", "E. Dia membeli buku pensil dan penghapus."],
+                jawaban: "A",
+                pembahasan: "Kalimat A menggunakan tanda baca dengan tepat. Dalam enumerasi (daftar), sebelum kata 'dan' pada item terakhir perlu digunakan koma (disebut koma serial atau Oxford comma)."
+            },
+            
+            // SOAL SEDANG (10 soal - 40%)
+            {
+                id: 9,
+                tingkat: "sedang",
+                tipe: "pg",
+                bacaan: "Bacalah teks berikut dengan saksama:\n\n'Globalisasi telah membawa dampak besar terhadap kebudayaan lokal. Di satu sisi, globalisasi memungkinkan pertukaran budaya antarnegara. Namun di sisi lain, budaya lokal seringkali terdesak oleh budaya asing yang lebih populer. Fenomena ini menimbulkan kekhawatiran akan hilangnya identitas budaya bangsa.'",
+                pertanyaan: "Apa gagasan utama paragraf tersebut?",
+                opsi: ["A. Keuntungan globalisasi bagi kebudayaan", "B. Hilangnya identitas budaya bangsa akibat globalisasi", "C. Pertukaran budaya antarnegara", "D. Popularitas budaya asing", "E. Dampak globalisasi terhadap kebudayaan lokal"],
+                jawaban: "E",
+                pembahasan: "Gagasan utama paragraf tersebut adalah dampak globalisasi terhadap kebudayaan lokal. Paragraf membahas baik sisi positif (pertukaran budaya) maupun negatif (mendesaknya budaya lokal) dari globalisasi."
+            },
+            {
+                id: 10,
+                tingkat: "sedang",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Manakah kalimat yang mengandung majas metafora?",
+                opsi: ["A. Wajahnya pucat seperti kertas.", "B. Dia adalah bintang kelas di sekolahnya.", "C. Suaranya menggelegar seperti halilintar.", "D. Rambutnya ikal bagai ombak laut.", "E. Hatinya keras seperti batu."],
+                jawaban: "B",
+                pembahasan: "Kalimat B mengandung majas metafora karena membandingkan secara langsung seseorang dengan bintang (simbol kecemerlangan) tanpa menggunakan kata pembanding seperti 'bagai', 'seperti', atau 'laksana'."
+            },
+            {
+                id: 11,
+                tingkat: "sedang",
+                tipe: "pg",
+                bacaan: "Bacalah kutipan cerpen berikut:\n\n'Langit mulai berwarna jingga ketika Rina berjalan pulang. Di kejauhan, bunyi azan magrib berkumandang. Ia mempercepat langkah, takut dimarahi ibunya yang sudah menunggu di depan rumah.'",
+                pertanyaan: "Latar waktu dalam kutipan cerpen tersebut adalah...",
+                opsi: ["A. pagi hari", "B. siang hari", "C. sore hari", "D. malam hari", "E. dini hari"],
+                jawaban: "C",
+                pembahasan: "Latar waktu dalam kutipan tersebut adalah sore hari, ditandai dengan 'langit mulai berwarna jingga' dan 'bunyi azan magrib' yang menandakan waktu salat magrib di sore hari."
+            },
+            {
+                id: 12,
+                tingkat: "sedang",
+                tipe: "pg",
+                bacaan: "",
+                pertanyaan: "Manakah kalimat yang merupakan kalimat efektif?",
+                opsi: ["A. Para hadirin dimohon untuk berdiri.", "B. Dia pergi ke toko buku untuk membeli buku-buku.", "C. Sejak dari pagi dia sudah belajar.", "D. Rumah itu besar sekali luasnya.", "E. Banyak para siswa yang mengikuti lomba."],
+                jawaban: "B",
+                pembahasan: "Kalimat B adalah kalimat efektif karena tidak mengandung pemborosan kata. Kalimat A mengandung pleonasme ('para hadirin'), kalimat C mengandung pemborosan ('sejak dari'), kalimat D mengandung pleonasme ('besar sekali luasnya'), dan kalimat E mengandung pemborosan ('banyak para')."
+            },
+            {
+                id: 13,
+                tingkat: "sedang",
+                tipe: "mind-map",
+                bacaan: "Bacalah teks berikut dengan saksama untuk membuat mind mapping:\n\n'Puisi adalah bentuk karya sastra yang terikat oleh irama, rima, dan penyusunan bait dan baris. Puisi memiliki dua jenis utama, yaitu puisi lama dan puisi baru. Puisi lama memiliki aturan yang ketat mengenai jumlah baris, rima, dan irama, contohnya pantun dan syair. Sementara puisi baru lebih bebas dalam hal aturan tersebut, contohnya soneta dan balada. Unsur-unsur puisi meliputi tema, amanat, rasa, nada, dan irama.'",
+                pertanyaan: "Berdasarkan bacaan di atas, lengkapi mind mapping berikut:",
+                mindMap: [
+                    { title: "Jenis Puisi", content: "" },
+                    { title: "Ciri Puisi Lama", content: "" },
+                    { title: "Contoh Puisi Lama", content: "" },
+                    { title: "Ciri Puisi Baru", content: "" },
+                    { title: "Contoh Puisi Baru", content: "" },
+                    { title: "Unsur-unsur Puisi", content: "" }
+                ],
+                jawaban: ["Puisi Lama dan Puisi Baru", "Terikat aturan ketat (jumlah baris, rima, irama)", "Pantun, Syair", "Lebih bebas aturan", "Soneta, Balada", "Tema, Amanat, Rasa, Nada, Irama"],
+                pembahasan: "Mind mapping yang benar berdasarkan bacaan adalah: Jenis Puisi (Puisi Lama dan Puisi Baru), Ciri Puisi Lama (Terikat aturan ketat mengenai jumlah baris, rima, irama), Contoh Puisi Lama (Pantun, Syair), Ciri Puisi Baru (Lebih bebas aturan), Contoh Puisi Baru (Soneta, Balada), Unsur-unsur Puisi (Tema, Amanat, Rasa, Nada, Irama)."
+            },
+            {
+                id: 14,
+                tingkat: "sedang",
+                tipe: "mcma",
+                bacaan: "",
+                pertanyaan: "Manakah di antara kalimat-kalimat berikut yang mengandung kata yang tidak baku? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. Saya akan mengubah jadwal pertemuan.", "B. Dia sedang menganalisa data penelitian.", "C. Kami membutuhkan kuitansi pembayaran.", "D. Itu adalah standar operasional prosedur.", "E. Dia aktif dalam organisasi kemahasiswaan."],
+                jawaban: ["B", "C"],
+                pembahasan: "Kalimat B mengandung kata tidak baku 'menganalisa' (seharusnya 'menganalisis'). Kalimat C mengandung kata tidak baku 'kuitansi' (seharusnya 'kuitansi' adalah bentuk tidak baku, yang baku adalah 'kuitansi' atau lebih tepat 'kwitansi' menurut KBBI, tetapi dalam praktiknya 'kuitansi' dianggap tidak baku)."
+            },
+            {
+                id: 15,
+                tingkat: "sedang",
+                tipe: "mcma",
+                bacaan: "Bacalah teks berikut:\n\n'Penelitian terbaru menunjukkan bahwa membaca dapat meningkatkan kemampuan kognitif seseorang. Membaca secara teratur dapat memperluas kosakata, meningkatkan daya ingat, dan mengasah kemampuan analisis. Selain itu, membaca juga dapat mengurangi stres dan meningkatkan empati.'",
+                pertanyaan: "Berdasarkan teks di atas, manakah pernyataan yang BENAR tentang manfaat membaca? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. Meningkatkan kemampuan kognitif", "B. Memperluas kosakata", "C. Meningkatkan daya ingat", "D. Mengasah kemampuan analisis", "E. Semua jawaban benar"],
+                jawaban: ["A", "B", "C", "D"],
+                pembahasan: "Berdasarkan teks, semua pernyataan A, B, C, dan D adalah manfaat membaca yang disebutkan. Teks secara eksplisit menyebutkan bahwa membaca dapat meningkatkan kemampuan kognitif, memperluas kosakata, meningkatkan daya ingat, dan mengasah kemampuan analisis."
+            },
+            {
+                id: 16,
+                tingkat: "sedang",
+                tipe: "bs",
+                bacaan: "Bacalah kutipan novel berikut:\n\n'Dia berdiri di tepi jurang, menatap dalam-dalam ke bawah. Angin berhembus kencang, menerpa wajahnya yang basah oleh air mata. Hatinya penuh dengan pertanyaan yang tak terjawab. Haruskah dia melompat dan mengakhiri semuanya? Atau haruskah dia berbalik dan melanjutkan perjuangan?'",
+                pertanyaan: "Berdasarkan kutipan novel di atas, tentukan pernyataan-pernyataan berikut BENAR atau SALAH:",
+                pernyataan: [
+                    "Tokoh dalam kutipan tersebut sedang berada dalam situasi bahaya.",
+                    "Tokoh tersebut merasa putus asa.",
+                    "Tokoh tersebut sudah memutuskan untuk mengakhiri hidupnya."
+                ],
+                jawaban: [true, true, false],
+                pembahasan: "Pernyataan pertama BENAR karena tokoh berdiri di tepi jurang yang merupakan situasi berbahaya. Pernyataan kedua BENAR karena tokoh digambarkan sedang menangis dan mempertimbangkan untuk mengakhiri hidupnya, yang menunjukkan keputusasaan. Pernyataan ketiga SALAH karena tokoh masih dalam keadaan bimbang antara melompat atau melanjutkan perjuangan."
+            },
+            {
+                id: 17,
+                tingkat: "sedang",
+                tipe: "bs",
+                bacaan: "",
+                pertanyaan: "Tentukan pernyataan-pernyataan berikut BENAR atau SALAH berdasarkan kaidah penulisan karya ilmiah:",
+                pernyataan: [
+                    "Abstrak harus ditulis dalam bahasa Indonesia dan Inggris.",
+                    "Daftar pustaka disusun secara alfabetis berdasarkan nama belakang penulis.",
+                    "Kutipan langsung yang lebih dari 40 kata harus ditulis tanpa tanda kutip dan menjorok ke dalam."
+                ],
+                jawaban: [true, true, true],
+                pembahasan: "Semua pernyataan BENAR. Dalam karya ilmiah, abstrak biasanya ditulis dalam bahasa Indonesia dan Inggris. Daftar pustaka disusun secara alfabetis berdasarkan nama belakang penulis. Kutipan langsung yang panjang (biasanya lebih dari 40 kata) ditulis tanpa tanda kutip, dengan spasi rapat, dan menjorok ke dalam dari margin kiri."
+            },
+            {
+                id: 18,
+                tingkat: "sedang",
+                tipe: "pg",
+                bacaan: "Bacalah teks berikut:\n\n'Pemerintah berencana membangun infrastruktur transportasi massal di ibu kota. Proyek ini diperkirakan akan menelan biaya triliunan rupiah. Namun, banyak pihak meragukan efektivitas proyek ini mengingat kondisi lalu lintas yang sudah sangat padat.'",
+                pertanyaan: "Apa simpulan yang tepat untuk teks tersebut?",
+                opsi: ["A. Pemerintah akan membangun infrastruktur transportasi massal.", "B. Biaya proyek infrastruktur transportasi massal sangat besar.", "C. Banyak pihak meragukan efektivitas proyek infrastruktur transportasi massal.", "D. Pemerintah berencana membangun infrastruktur transportasi massal meskipun banyak pihak meragukan efektivitasnya.", "E. Kondisi lalu lintas di ibu kota sudah sangat padat."],
+                jawaban: "D",
+                pembahasan: "Simpulan yang tepat untuk teks tersebut adalah D karena mencakup keseluruhan isi teks: rencana pemerintah membangun infrastruktur transportasi massal dan keraguan banyak pihak terhadap efektivitas proyek tersebut."
+            },
+            
+            // SOAL SULIT (7 soal - 30%)
+            {
+                id: 19,
+                tingkat: "sulit",
+                tipe: "pg",
+                bacaan: "Bacalah kutipan esai berikut:\n\n'Dalam konteks postmodernisme, batas antara high art dan low art semakin kabur. Seni yang sebelumnya dianggap 'tinggi' seperti opera dan balet, kini setara dengan seni populer seperti komik dan graffiti. Dekonstruksi terhadap hierarki seni ini membuka ruang bagi apresiasi yang lebih egaliter terhadap berbagai bentuk ekspresi artistik.'",
+                pertanyaan: "Apa gagasan utama kutipan esai tersebut?",
+                opsi: ["A. Perbedaan antara high art dan low art", "B. Kaburnya batas antara high art dan low art dalam postmodernisme", "C. Dekonstruksi hierarki seni", "D. Apresiasi egaliter terhadap seni", "E. Opera dan balet sebagai high art"],
+                jawaban: "B",
+                pembahasan: "Gagasan utama kutipan esai tersebut adalah kaburnya batas antara high art dan low art dalam postmodernisme. Kalimat pertama secara eksplisit menyatakan hal ini, dan kalimat-kalimat berikutnya mengembangkan gagasan tersebut."
+            },
+            {
+                id: 20,
+                tingkat: "sulit",
+                tipe: "pg",
+                bacaan: "Bacalah puisi berikut:\n\n'Dalam hening malam yang pekat\nKutitipkan rindu pada angin\nYang berhembus ke arahmu\nMembawa sejuknya rindu yang tak terucap'",
+                pertanyaan: "Majas yang dominan dalam puisi tersebut adalah...",
+                opsi: ["A. personifikasi", "B. metafora", "C. sinekdoke", "D. ironi", "E. hiperbola"],
+                jawaban: "A",
+                pembahasan: "Majas yang dominan dalam puisi tersebut adalah personifikasi, yaitu memberikan sifat-sifat manusia kepada benda mati. Dalam puisi ini, angin digambarkan dapat membawa rindu, yang merupakan sifat manusia."
+            },
+            {
+                id: 21,
+                tingkat: "sulit",
+                tipe: "pg",
+                bacaan: "Bacalah teks berikut:\n\n'Implementasi kebijakan desentralisasi di Indonesia telah menimbulkan berbagai dampak, baik positif maupun negatif. Di satu sisi, desentralisasi memberikan otonomi yang lebih besar kepada daerah dalam mengelola sumber dayanya. Di sisi lain, muncul masalah seperti kesenjangan antardaerah dan potensi konflik horisontal.'",
+                pertanyaan: "Pola pengembangan paragraf tersebut adalah...",
+                opsi: ["A. sebab-akibat", "B. perbandingan", "C. definisi", "D. klasifikasi", "E. ilustrasi"],
+                jawaban: "B",
+                pembahasan: "Pola pengembangan paragraf tersebut adalah perbandingan karena membandingkan dua sisi (positif dan negatif) dari implementasi kebijakan desentralisasi."
+            },
+            {
+                id: 22,
+                tingkat: "sulit",
+                tipe: "mcma",
+                bacaan: "Bacalah teks berikut:\n\n'Ekosistem mangrove memiliki peran penting dalam menjaga keseimbangan lingkungan pesisir. Mangrove berfungsi sebagai pelindung pantai dari abrasi, tempat pemijahan berbagai biota laut, dan penyerap karbon dioksida. Sayangnya, ekosistem mangrove terus mengalami degradasi akibat aktivitas manusia seperti konversi lahan untuk tambak dan permukiman.'",
+                pertanyaan: "Berdasarkan teks di atas, manakah pernyataan yang BENAR tentang ekosistem mangrove? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. Berperan dalam menjaga keseimbangan lingkungan pesisir", "B. Berfungsi sebagai pelindung pantai dari abrasi", "C. Merupakan tempat pemijahan berbagai biota laut", "D. Dapat menyerap karbon dioksida", "E. Selalu meningkat kualitasnya dari tahun ke tahun"],
+                jawaban: ["A", "B", "C", "D"],
+                pembahasan: "Berdasarkan teks, pernyataan A, B, C, dan D adalah benar. Pernyataan E salah karena teks justru menyatakan bahwa ekosistem mangrove terus mengalami degradasi."
+            },
+            {
+                id: 23,
+                tingkat: "sulit",
+                tipe: "mcma",
+                bacaan: "",
+                pertanyaan: "Manakah di antara kalimat-kalimat berikut yang menggunakan konjungsi antarkalimat dengan tepat? (Pilih lebih dari satu jawaban)",
+                opsi: ["A. Dia belajar dengan giat. Oleh karena itu, dia berhasil lulus ujian.", "B. Harga bahan pokok naik. Selain itu, daya beli masyarakat menurun.", "C. Dia tidak hadir dalam rapat. Bahkan, dia tidak memberi kabar.", "D. Kami akan pergi liburan. Meskipun demikian, kami harus menyelesaikan pekerjaan dulu.", "E. Dia pandai dalam matematika. Sedangkan, adiknya pandai dalam bahasa."],
+                jawaban: ["A", "B", "C", "D"],
+                pembahasan: "Kalimat A, B, C, dan D menggunakan konjungsi antarkalimat dengan tepat. Kalimat E salah karena 'sedangkan' bukan konjungsi antarkalimat, melainkan konjungsi intra kalimat yang menghubungkan dua klausa dalam satu kalimat."
+            },
+            {
+                id: 24,
+                tingkat: "sulit",
+                tipe: "bs",
+                bacaan: "Bacalah teks berikut:\n\n'Revolusi Industri 4.0 telah mengubah landscape dunia kerja secara signifikan. Otomasi dan digitalisasi menghilangkan banyak pekerjaan tradisional sekaligus menciptakan lapangan kerja baru. Untuk menghadapi tantangan ini, diperlukan peningkatan keterampilan dan adaptasi terhadap teknologi. Pendidikan vokasi dan pelatihan berkelanjutan menjadi kunci dalam mempersiapkan tenaga kerja yang kompetitif.'",
+                pertanyaan: "Berdasarkan teks di atas, tentukan pernyataan-pernyataan berikut BENAR atau SALAH:",
+                pernyataan: [
+                    "Revolusi Industri 4.0 tidak berpengaruh signifikan terhadap dunia kerja.",
+                    "Otomasi dan digitalisasi hanya menghilangkan pekerjaan tanpa menciptakan lapangan kerja baru.",
+                    "Peningkatan keterampilan dan adaptasi teknologi diperlukan untuk menghadapi Revolusi Industri 4.0."
+                ],
+                jawaban: [false, false, true],
+                pembahasan: "Pernyataan pertama SALAH karena teks menyatakan Revolusi Industri 4.0 'telah mengubah landscape dunia kerja secara signifikan'. Pernyataan kedua SALAH karena teks menyebutkan bahwa otomasi dan digitalisasi 'menghilangkan banyak pekerjaan tradisional sekaligus menciptakan lapangan kerja baru'. Pernyataan ketiga BENAR sesuai dengan isi teks."
+            },
+            {
+                id: 25,
+                tingkat: "sulit",
+                tipe: "bs",
+                bacaan: "",
+                pertanyaan: "Tentukan pernyataan-pernyataan berikut BENAR atau SALAH berdasarkan kaidah bahasa Indonesia:",
+                pernyataan: [
+                    "Kata 'tidak' digunakan untuk menyangkal kata benda, sedangkan 'bukan' untuk menyangkal kata kerja.",
+                    "Penggunaan kata 'yang' sebagai kata penghubung relatif harus diikuti oleh klausa penjelas.",
+                    "Kata 'ialah' dan 'adalah' dapat digunakan secara bergantian dalam semua konteks."
+                ],
+                jawaban: [false, true, false],
+                pembahasan: "Pernyataan pertama SALAH karena sebaliknya: 'tidak' digunakan untuk menyangkal kata kerja dan kata sifat, sedangkan 'bukan' untuk menyangkal kata benda. Pernyataan kedua BENAR, kata 'yang' sebagai kata penghubung relatif harus diikuti oleh klausa penjelas. Pernyataan ketiga SALAH karena meskipun 'ialah' dan 'adalah' sama-sama kata penghubung, penggunaannya berbeda: 'ialah' digunakan di depan kata benda atau frasa nominal, sedangkan 'adalah' lebih umum dan dapat digunakan di depan berbagai jenis kata."
+            }
+        ];
+
+        // Variabel global
+        let currentSoalIndex = 0;
+        let waktuSisa = 45 * 60; // 45 menit dalam detik
+        let timerInterval;
+        let jawabanUser = Array(soalData.length).fill(null);
+
+        // Elemen DOM
+        const pembukaContainer = document.getElementById('pembuka-container');
+        const tesContainer = document.getElementById('tes-container');
+        const hasilContainer = document.getElementById('hasil-container');
+        const mulaiTesBtn = document.getElementById('mulai-tes');
+        const namaInput = document.getElementById('nama');
+        const jurusanInput = document.getElementById('jurusan');
+        const peringatanForm = document.getElementById('peringatan-form');
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+        const formTes = document.getElementById('form-tes');
+        const kembaliBtn = document.getElementById('kembali');
+        const lanjutBtn = document.getElementById('lanjut');
+        const selesaiBtn = document.getElementById('selesai');
+        const hasilNama = document.getElementById('hasil-nama');
+        const hasilJurusan = document.getElementById('hasil-jurusan');
+        const hasilWaktu = document.getElementById('hasil-waktu');
+        const nilaiElement = document.getElementById('nilai');
+        const lihatPembahasanBtn = document.getElementById('lihat-pembahasan');
+        const pembahasanContainer = document.getElementById('pembahasan');
+        const ulangiTesBtn = document.getElementById('ulangi-tes');
+        const unduhHasilBtn = document.getElementById('unduh-hasil');
+
+        // Event Listeners
+        namaInput.addEventListener('input', validasiForm);
+        jurusanInput.addEventListener('input', validasiForm);
+        mulaiTesBtn.addEventListener('click', mulaiTes);
+        kembaliBtn.addEventListener('click', soalSebelumnya);
+        lanjutBtn.addEventListener('click', soalBerikutnya);
+        selesaiBtn.addEventListener('click', selesaiTes);
+        lihatPembahasanBtn.addEventListener('click', togglePembahasan);
+        ulangiTesBtn.addEventListener('click', ulangiTes);
+        unduhHasilBtn.addEventListener('click', unduhHasil);
+
+        // Fungsi validasi form
+        function validasiForm() {
+            if (namaInput.value.trim() !== '' && jurusanInput.value.trim() !== '') {
+                mulaiTesBtn.disabled = false;
+                peringatanForm.style.display = 'none';
+            } else {
+                mulaiTesBtn.disabled = true;
+                peringatanForm.style.display = 'block';
+            }
+        }
+
+        // Fungsi mulai tes
+        function mulaiTes() {
+            pembukaContainer.style.display = 'none';
+            tesContainer.style.display = 'block';
+            
+            // Mulai timer
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // Tampilkan soal pertama
+            tampilkanSoal(currentSoalIndex);
+            updateProgressBar();
+        }
+
+        // Fungsi update timer
+        function updateTimer() {
+            waktuSisa--;
+            
+            if (waktuSisa <= 0) {
+                clearInterval(timerInterval);
+                selesaiTes();
+                return;
+            }
+            
+            const menit = Math.floor(waktuSisa / 60);
+            const detik = waktuSisa % 60;
+            timerElement.textContent = `Waktu Tersisa: ${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
+        }
+
+        // Fungsi tampilkan soal
+        function tampilkanSoal(index) {
+            formTes.innerHTML = '';
+            const soal = soalData[index];
+            
+            // Buat elemen soal
+            const soalElement = document.createElement('div');
+            soalElement.className = 'soal';
+            soalElement.id = `soal-${soal.id}`;
+            
+            // Tambahkan judul soal
+            const judulSoal = document.createElement('h3');
+            judulSoal.innerHTML = `Soal ${soal.id} <span class="tingkat-kesulitan ${soal.tingkat}">${soal.tingkat.toUpperCase()}</span>`;
+            soalElement.appendChild(judulSoal);
+            
+            // Tambahkan bacaan jika ada
+            if (soal.bacaan) {
+                const bacaanElement = document.createElement('div');
+                bacaanElement.className = 'bacaan';
+                bacaanElement.textContent = soal.bacaan;
+                soalElement.appendChild(bacaanElement);
+            }
+            
+            // Tambahkan pertanyaan
+            const pertanyaanElement = document.createElement('p');
+            pertanyaanElement.innerHTML = `<strong>${soal.pertanyaan}</strong>`;
+            soalElement.appendChild(pertanyaanElement);
+            
+            // Tambahkan opsi berdasarkan tipe soal
+            if (soal.tipe === 'pg') {
+                // Pilihan ganda konvensional
+                soal.opsi.forEach((opsi, i) => {
+                    const opsiElement = document.createElement('div');
+                    opsiElement.className = 'opsi';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `soal-${soal.id}`;
+                    input.value = opsi.charAt(0);
+                    input.id = `soal-${soal.id}-opsi-${i}`;
+                    
+                    // Cek jika sudah dijawab sebelumnya
+                    if (jawabanUser[index] && jawabanUser[index].includes(opsi.charAt(0))) {
+                        input.checked = true;
+                    }
+                    
+                    input.addEventListener('change', () => {
+                        jawabanUser[index] = [opsi.charAt(0)];
+                        updateProgressBar();
+                    });
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `soal-${soal.id}-opsi-${i}`;
+                    label.textContent = opsi;
+                    
+                    opsiElement.appendChild(input);
+                    opsiElement.appendChild(label);
+                    soalElement.appendChild(opsiElement);
+                });
+            } else if (soal.tipe === 'mcma') {
+                // Multiple Correct Multiple Answer
+                const petunjuk = document.createElement('p');
+                petunjuk.style.fontStyle = 'italic';
+                petunjuk.style.color = '#7f8c8d';
+                petunjuk.textContent = '(Pilih lebih dari satu jawaban yang benar)';
+                soalElement.appendChild(petunjuk);
+                
+                soal.opsi.forEach((opsi, i) => {
+                    const opsiElement = document.createElement('div');
+                    opsiElement.className = 'opsi';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.name = `soal-${soal.id}`;
+                    input.value = opsi.charAt(0);
+                    input.id = `soal-${soal.id}-opsi-${i}`;
+                    
+                    // Cek jika sudah dijawab sebelumnya
+                    if (jawabanUser[index] && jawabanUser[index].includes(opsi.charAt(0))) {
+                        input.checked = true;
+                    }
+                    
+                    input.addEventListener('change', () => {
+                        if (!jawabanUser[index]) {
+                            jawabanUser[index] = [];
+                        }
+                        
+                        if (input.checked) {
+                            if (!jawabanUser[index].includes(opsi.charAt(0))) {
+                                jawabanUser[index].push(opsi.charAt(0));
+                            }
+                        } else {
+                            jawabanUser[index] = jawabanUser[index].filter(j => j !== opsi.charAt(0));
+                        }
+                        
+                        updateProgressBar();
+                    });
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `soal-${soal.id}-opsi-${i}`;
+                    label.textContent = opsi;
+                    
+                    opsiElement.appendChild(input);
+                    opsiElement.appendChild(label);
+                    soalElement.appendChild(opsiElement);
+                });
+            } else if (soal.tipe === 'bs') {
+                // Benar/Salah
+                soal.pernyataan.forEach((pernyataan, i) => {
+                    const pernyataanElement = document.createElement('div');
+                    pernyataanElement.className = 'pernyataan';
+                    
+                    const teksPernyataan = document.createElement('p');
+                    teksPernyataan.textContent = `${i + 1}. ${pernyataan}`;
+                    pernyataanElement.appendChild(teksPernyataan);
+                    
+                    const opsiElement = document.createElement('div');
+                    opsiElement.style.marginTop = '10px';
+                    
+                    // Opsi Benar
+                    const benarInput = document.createElement('input');
+                    benarInput.type = 'radio';
+                    benarInput.name = `soal-${soal.id}-pernyataan-${i}`;
+                    benarInput.value = 'benar';
+                    benarInput.id = `soal-${soal.id}-pernyataan-${i}-benar`;
+                    
+                    // Opsi Salah
+                    const salahInput = document.createElement('input');
+                    salahInput.type = 'radio';
+                    salahInput.name = `soal-${soal.id}-pernyataan-${i}`;
+                    salahInput.value = 'salah';
+                    salahInput.id = `soal-${soal.id}-pernyataan-${i}-salah`;
+                    
+                    // Cek jika sudah dijawab sebelumnya
+                    if (jawabanUser[index] && jawabanUser[index][i] !== undefined) {
+                        if (jawabanUser[index][i]) {
+                            benarInput.checked = true;
+                        } else {
+                            salahInput.checked = true;
+                        }
+                    }
+                    
+                    // Event listeners
+                    benarInput.addEventListener('change', () => {
+                        if (!jawabanUser[index]) {
+                            jawabanUser[index] = [];
+                        }
+                        jawabanUser[index][i] = true;
+                        updateProgressBar();
+                    });
+                    
+                    salahInput.addEventListener('change', () => {
+                        if (!jawabanUser[index]) {
+                            jawabanUser[index] = [];
+                        }
+                        jawabanUser[index][i] = false;
+                        updateProgressBar();
+                    });
+                    
+                    const benarLabel = document.createElement('label');
+                    benarLabel.htmlFor = `soal-${soal.id}-pernyataan-${i}-benar`;
+                    benarLabel.textContent = ' Benar';
+                    benarLabel.style.marginRight = '15px';
+                    
+                    const salahLabel = document.createElement('label');
+                    salahLabel.htmlFor = `soal-${soal.id}-pernyataan-${i}-salah`;
+                    salahLabel.textContent = ' Salah';
+                    
+                    opsiElement.appendChild(benarInput);
+                    opsiElement.appendChild(benarLabel);
+                    opsiElement.appendChild(salahInput);
+                    opsiElement.appendChild(salahLabel);
+                    
+                    pernyataanElement.appendChild(opsiElement);
+                    soalElement.appendChild(pernyataanElement);
+                });
+            } else if (soal.tipe === 'mind-map') {
+                // Mind Mapping
+                const mindMapContainer = document.createElement('div');
+                mindMapContainer.className = 'mind-map';
+                
+                soal.mindMap.forEach((item, i) => {
+                    const mindMapItem = document.createElement('div');
+                    mindMapItem.className = 'mind-map-item';
+                    
+                    const title = document.createElement('h4');
+                    title.textContent = item.title;
+                    mindMapItem.appendChild(title);
+                    
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.placeholder = 'Isi jawaban Anda...';
+                    input.style.width = '100%';
+                    input.style.padding = '8px';
+                    input.style.marginTop = '5px';
+                    
+                    // Cek jika sudah dijawab sebelumnya
+                    if (jawabanUser[index] && jawabanUser[index][i]) {
+                        input.value = jawabanUser[index][i];
+                    }
+                    
+                    input.addEventListener('input', () => {
+                        if (!jawabanUser[index]) {
+                            jawabanUser[index] = [];
+                        }
+                        jawabanUser[index][i] = input.value;
+                        updateProgressBar();
+                    });
+                    
+                    mindMapItem.appendChild(input);
+                    mindMapContainer.appendChild(mindMapItem);
+                });
+                
+                soalElement.appendChild(mindMapContainer);
+            }
+            
+            formTes.appendChild(soalElement);
+            
+            // Update tombol navigasi
+            kembaliBtn.disabled = index === 0;
+            lanjutBtn.style.display = index === soalData.length - 1 ? 'none' : 'inline-block';
+            selesaiBtn.style.display = index === soalData.length - 1 ? 'inline-block' : 'none';
+        }
+
+        // Fungsi update progress bar
+        function updateProgressBar() {
+            const jumlahTerjawab = jawabanUser.filter(j => j !== null && 
+                (Array.isArray(j) ? j.length > 0 : true)).length;
+            const persentase = (jumlahTerjawab / soalData.length) * 100;
+            progressBar.style.width = `${persentase}%`;
+        }
+
+        // Fungsi navigasi soal
+        function soalSebelumnya() {
+            if (currentSoalIndex > 0) {
+                currentSoalIndex--;
+                tampilkanSoal(currentSoalIndex);
+            }
+        }
+
+        function soalBerikutnya() {
+            if (currentSoalIndex < soalData.length - 1) {
+                currentSoalIndex++;
+                tampilkanSoal(currentSoalIndex);
+            }
+        }
+
+        // Fungsi selesai tes
+        function selesaiTes() {
+            clearInterval(timerInterval);
+            
+            // Hitung nilai
+            const nilai = hitungNilai();
+            
+            // Tampilkan hasil
+            tesContainer.style.display = 'none';
+            hasilContainer.style.display = 'block';
+            
+            // Isi informasi peserta
+            hasilNama.textContent = namaInput.value;
+            hasilJurusan.textContent = jurusanInput.value;
+            
+            // Hitung waktu penyelesaian
+            const waktuTotal = 45 * 60;
+            const waktuDigunakan = waktuTotal - waktuSisa;
+            const menit = Math.floor(waktuDigunakan / 60);
+            const detik = waktuDigunakan % 60;
+            hasilWaktu.textContent = `${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
+            
+            // Tampilkan nilai
+            nilaiElement.textContent = nilai.toFixed(2);
+        }
+
+        // Fungsi hitung nilai
+        function hitungNilai() {
+            let skor = 0;
+            let totalSoal = soalData.length;
+            
+            soalData.forEach((soal, index) => {
+                if (jawabanUser[index] === null) return;
+                
+                if (soal.tipe === 'pg') {
+                    // Pilihan ganda: 1 poin jika benar
+                    if (jawabanUser[index][0] === soal.jawaban) {
+                        skor += 1;
+                    }
+                } else if (soal.tipe === 'mcma') {
+                    // Multiple Correct Multiple Answer: poin parsial
+                    const jawabanBenar = soal.jawaban;
+                    const jawabanUserSoal = jawabanUser[index];
+                    
+                    if (jawabanUserSoal && jawabanUserSoal.length > 0) {
+                        // Hitung proporsi jawaban benar
+                        let poin = 0;
+                        jawabanUserSoal.forEach(j => {
+                            if (jawabanBenar.includes(j)) {
+                                poin += 1 / jawabanBenar.length;
+                            } else {
+                                poin -= 1 / (soal.opsi.length - jawabanBenar.length);
+                            }
+                        });
+                        
+                        // Pastikan poin tidak negatif
+                        skor += Math.max(0, poin);
+                    }
+                } else if (soal.tipe === 'bs') {
+                    // Benar/Salah: 1/3 poin per pernyataan yang benar
+                    const jawabanBenar = soal.jawaban;
+                    const jawabanUserSoal = jawabanUser[index];
+                    
+                    if (jawabanUserSoal && jawabanUserSoal.length === jawabanBenar.length) {
+                        let poin = 0;
+                        jawabanBenar.forEach((jb, i) => {
+                            if (jawabanUserSoal[i] === jb) {
+                                poin += 1 / jawabanBenar.length;
+                            }
+                        });
+                        skor += poin;
+                    }
+                } else if (soal.tipe === 'mind-map') {
+                    // Mind Mapping: poin parsial berdasarkan kemiripan dengan jawaban benar
+                    const jawabanBenar = soal.jawaban;
+                    const jawabanUserSoal = jawabanUser[index];
+                    
+                    if (jawabanUserSoal && jawabanUserSoal.length === jawabanBenar.length) {
+                        let poin = 0;
+                        jawabanBenar.forEach((jb, i) => {
+                            if (jawabanUserSoal[i] && jawabanUserSoal[i].toLowerCase().trim() === jb.toLowerCase().trim()) {
+                                poin += 1 / jawabanBenar.length;
+                            }
+                        });
+                        skor += poin;
+                    }
+                }
+            });
+            
+            // Konversi ke skala 0-100
+            return (skor / totalSoal) * 100;
+        }
+
+        // Fungsi toggle pembahasan
+        function togglePembahasan() {
+            if (pembahasanContainer.style.display === 'none') {
+                pembahasanContainer.style.display = 'block';
+                lihatPembahasanBtn.textContent = 'Sembunyikan Pembahasan';
+                tampilkanPembahasan();
+            } else {
+                pembahasanContainer.style.display = 'none';
+                lihatPembahasanBtn.textContent = 'Lihat Pembahasan';
+            }
+        }
+
+        // Fungsi tampilkan pembahasan
+        function tampilkanPembahasan() {
+            pembahasanContainer.innerHTML = '<h3>Pembahasan Soal</h3>';
+            
+            soalData.forEach((soal, index) => {
+                const pembahasanSoal = document.createElement('div');
+                pembahasanSoal.className = 'pembahasan-soal';
+                
+                // Judul soal
+                const judul = document.createElement('h4');
+                judul.innerHTML = `Soal ${soal.id}: ${soal.pertanyaan} <span class="tingkat-kesulitan ${soal.tingkat}">${soal.tingkat.toUpperCase()}</span>`;
+                pembahasanSoal.appendChild(judul);
+                
+                // Jawaban user
+                const jawabanUserElement = document.createElement('p');
+                let jawabanUserText = 'Tidak dijawab';
+                
+                if (jawabanUser[index] !== null) {
+                    if (soal.tipe === 'pg') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index][0]}`;
+                    } else if (soal.tipe === 'mcma') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index].join(', ')}`;
+                    } else if (soal.tipe === 'bs') {
+                        const jawabanUserBS = soal.pernyataan.map((_, i) => 
+                            jawabanUser[index][i] !== undefined ? 
+                            (jawabanUser[index][i] ? 'Benar' : 'Salah') : 'Tidak dijawab'
+                        );
+                        jawabanUserText = `Jawaban Anda: ${jawabanUserBS.join(', ')}`;
+                    } else if (soal.tipe === 'mind-map') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index].join('; ')}`;
+                    }
+                }
+                
+                jawabanUserElement.innerHTML = jawabanUserText;
+                pembahasanSoal.appendChild(jawabanUserElement);
+                
+                // Jawaban benar
+                const jawabanBenarElement = document.createElement('p');
+                let jawabanBenarText = '';
+                
+                if (soal.tipe === 'pg') {
+                    jawabanBenarText = `Jawaban benar: ${soal.jawaban}`;
+                } else if (soal.tipe === 'mcma') {
+                    jawabanBenarText = `Jawaban benar: ${soal.jawaban.join(', ')}`;
+                } else if (soal.tipe === 'bs') {
+                    const jawabanBenarBS = soal.jawaban.map(jb => jb ? 'Benar' : 'Salah');
+                    jawabanBenarText = `Jawaban benar: ${jawabanBenarBS.join(', ')}`;
+                } else if (soal.tipe === 'mind-map') {
+                    jawabanBenarText = `Jawaban benar: ${soal.jawaban.join('; ')}`;
+                }
+                
+                jawabanBenarElement.innerHTML = jawabanBenarText;
+                pembahasanSoal.appendChild(jawabanBenarElement);
+                
+                // Penjelasan
+                const penjelasanElement = document.createElement('div');
+                penjelasanElement.className = 'penjelasan';
+                penjelasanElement.innerHTML = `<strong>Pembahasan:</strong> ${soal.pembahasan}`;
+                pembahasanSoal.appendChild(penjelasanElement);
+                
+                // Tandai jika jawaban benar atau salah
+                let isCorrect = false;
+                
+                if (jawabanUser[index] !== null) {
+                    if (soal.tipe === 'pg') {
+                        isCorrect = jawabanUser[index][0] === soal.jawaban;
+                    } else if (soal.tipe === 'mcma') {
+                        // Untuk MCMA, kita anggap benar jika semua jawaban benar dipilih dan tidak ada jawaban salah
+                        const jawabanBenar = soal.jawaban;
+                        const jawabanUserSoal = jawabanUser[index];
+                        isCorrect = jawabanBenar.every(jb => jawabanUserSoal.includes(jb)) && 
+                                   jawabanUserSoal.every(ju => jawabanBenar.includes(ju));
+                    } else if (soal.tipe === 'bs') {
+                        // Untuk BS, benar jika semua pernyataan dijawab dengan benar
+                        isCorrect = soal.jawaban.every((jb, i) => jawabanUser[index][i] === jb);
+                    } else if (soal.tipe === 'mind-map') {
+                        // Untuk mind mapping, benar jika semua jawaban tepat
+                        isCorrect = soal.jawaban.every((jb, i) => 
+                            jawabanUser[index][i] && 
+                            jawabanUser[index][i].toLowerCase().trim() === jb.toLowerCase().trim()
+                        );
+                    }
+                }
+                
+                if (isCorrect) {
+                    pembahasanSoal.classList.add('soal-selesai');
+                    jawabanUserElement.innerHTML += ' <span class="jawaban-benar">(Benar)</span>';
+                } else if (jawabanUser[index] !== null) {
+                    pembahasanSoal.classList.add('soal-belum');
+                    jawabanUserElement.innerHTML += ' <span class="jawaban-salah">(Salah)</span>';
+                } else {
+                    pembahasanSoal.classList.add('soal-belum');
+                    jawabanUserElement.innerHTML += ' <span class="jawaban-salah">(Tidak dijawab)</span>';
+                }
+                
+                pembahasanContainer.appendChild(pembahasanSoal);
+            });
+        }
+
+        // Fungsi unduh hasil
+        function unduhHasil() {
+            // Hitung nilai
+            const nilai = hitungNilai();
+            
+            // Hitung waktu penyelesaian
+            const waktuTotal = 45 * 60;
+            const waktuDigunakan = waktuTotal - waktuSisa;
+            const menit = Math.floor(waktuDigunakan / 60);
+            const detik = waktuDigunakan % 60;
+            const waktuPenyelesaian = `${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
+            
+            // Buat konten untuk dokumen
+            let konten = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Hasil Simulasi TKA Bahasa Indonesia</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+                        h1 { color: #1a5276; text-align: center; }
+                        h2 { color: #2980b9; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+                        .info-peserta { background-color: #f8f9fa; padding: 15px; border-left: 4px solid #3498db; margin-bottom: 20px; }
+                        .nilai { font-size: 36px; font-weight: bold; color: #27ae60; text-align: center; margin: 20px 0; }
+                        .pembahasan-soal { margin-bottom: 25px; padding: 15px; border: 1px solid #ddd; }
+                        .soal-selesai { background-color: #e8f5e9; }
+                        .soal-belum { background-color: #ffebee; }
+                        .jawaban-benar { color: #27ae60; font-weight: bold; }
+                        .jawaban-salah { color: #e74c3c; font-weight: bold; }
+                        .penjelasan { margin-top: 10px; padding: 10px; background-color: #f0f0f0; }
+                        .tingkat-kesulitan { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: bold; margin-left: 10px; }
+                        .mudah { background-color: #d5f4e6; color: #27ae60; }
+                        .sedang { background-color: #fff3cd; color: #856404; }
+                        .sulit { background-color: #f8d7da; color: #721c24; }
+                    </style>
+                </head>
+                <body>
+                    <h1>HASIL SIMULASI TKA BAHASA INDONESIA</h1>
+                    
+                    <div class="info-peserta">
+                        <p><strong>Nama:</strong> ${namaInput.value}</p>
+                        <p><strong>Jurusan:</strong> ${jurusanInput.value}</p>
+                        <p><strong>Waktu Penyelesaian:</strong> ${waktuPenyelesaian}</p>
+                    </div>
+                    
+                    <div class="nilai">${nilai.toFixed(2)}</div>
+                    <p style="text-align: center;">Nilai Akhir (Skala 0-100)</p>
+                    
+                    <h2>Pembahasan Soal</h2>
+            `;
+            
+            // Tambahkan pembahasan setiap soal
+            soalData.forEach((soal, index) => {
+                let jawabanUserText = 'Tidak dijawab';
+                let jawabanBenarText = '';
+                let isCorrect = false;
+                
+                if (jawabanUser[index] !== null) {
+                    if (soal.tipe === 'pg') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index][0]}`;
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban}`;
+                        isCorrect = jawabanUser[index][0] === soal.jawaban;
+                    } else if (soal.tipe === 'mcma') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index].join(', ')}`;
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban.join(', ')}`;
+                        const jawabanBenar = soal.jawaban;
+                        const jawabanUserSoal = jawabanUser[index];
+                        isCorrect = jawabanBenar.every(jb => jawabanUserSoal.includes(jb)) && 
+                                   jawabanUserSoal.every(ju => jawabanBenar.includes(ju));
+                    } else if (soal.tipe === 'bs') {
+                        const jawabanUserBS = soal.pernyataan.map((_, i) => 
+                            jawabanUser[index][i] !== undefined ? 
+                            (jawabanUser[index][i] ? 'Benar' : 'Salah') : 'Tidak dijawab'
+                        );
+                        jawabanUserText = `Jawaban Anda: ${jawabanUserBS.join(', ')}`;
+                        const jawabanBenarBS = soal.jawaban.map(jb => jb ? 'Benar' : 'Salah');
+                        jawabanBenarText = `Jawaban benar: ${jawabanBenarBS.join(', ')}`;
+                        isCorrect = soal.jawaban.every((jb, i) => jawabanUser[index][i] === jb);
+                    } else if (soal.tipe === 'mind-map') {
+                        jawabanUserText = `Jawaban Anda: ${jawabanUser[index].join('; ')}`;
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban.join('; ')}`;
+                        isCorrect = soal.jawaban.every((jb, i) => 
+                            jawabanUser[index][i] && 
+                            jawabanUser[index][i].toLowerCase().trim() === jb.toLowerCase().trim()
+                        );
+                    }
+                } else {
+                    if (soal.tipe === 'pg') {
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban}`;
+                    } else if (soal.tipe === 'mcma') {
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban.join(', ')}`;
+                    } else if (soal.tipe === 'bs') {
+                        const jawabanBenarBS = soal.jawaban.map(jb => jb ? 'Benar' : 'Salah');
+                        jawabanBenarText = `Jawaban benar: ${jawabanBenarBS.join(', ')}`;
+                    } else if (soal.tipe === 'mind-map') {
+                        jawabanBenarText = `Jawaban benar: ${soal.jawaban.join('; ')}`;
+                    }
+                }
+                
+                const status = isCorrect ? '<span class="jawaban-benar">(Benar)</span>' : 
+                             (jawabanUser[index] !== null ? '<span class="jawaban-salah">(Salah)</span>' : 
+                             '<span class="jawaban-salah">(Tidak dijawab)</span>');
+                
+                const kelasCSS = isCorrect ? 'soal-selesai' : 'soal-belum';
+                
+                konten += `
+                    <div class="pembahasan-soal ${kelasCSS}">
+                        <h3>Soal ${soal.id}: ${soal.pertanyaan} <span class="tingkat-kesulitan ${soal.tingkat}">${soal.tingkat.toUpperCase()}</span></h3>
+                        <p>${jawabanUserText} ${status}</p>
+                        <p>${jawabanBenarText}</p>
+                        <div class="penjelasan">
+                            <strong>Pembahasan:</strong> ${soal.pembahasan}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            konten += `
+                </body>
+                </html>
+            `;
+            
+            // Buat blob dan unduh
+            const blob = new Blob([konten], {type: 'application/msword'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Hasil_TKA_Bahasa_Indonesia_${namaInput.value.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Fungsi ulangi tes
+        function ulangiTes() {
+            // Reset variabel
+            currentSoalIndex = 0;
+            waktuSisa = 45 * 60;
+            jawabanUser = Array(soalData.length).fill(null);
+            
+            // Reset tampilan
+            hasilContainer.style.display = 'none';
+            pembukaContainer.style.display = 'block';
+            
+            // Reset form
+            namaInput.value = '';
+            jurusanInput.value = '';
+            validasiForm();
+        }
+    </script>
+</body>
+</html>
